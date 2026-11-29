@@ -101,9 +101,36 @@ if (sellerForm) {
     cancelButton.hidden = true;
   };
 
-  sellerForm.addEventListener("submit", (event) => {
+  sellerForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const data = new FormData(sellerForm);
+    const products = readProducts();
+    const existing = products.find((item) => item.id === editingId);
+    const imageFile = sellerForm.elements.imageFile?.files?.[0];
+    let image = String(data.get("image") || "").trim() || existing?.image || "";
+
+    if (imageFile) {
+      if (!imageFile.type.startsWith("image/")) {
+        status.textContent = "Выберите файл изображения.";
+        return;
+      }
+      if (imageFile.size > 1024 * 1024) {
+        status.textContent = "Фото слишком большое. Выберите изображение до 1 МБ.";
+        return;
+      }
+      try {
+        image = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result));
+          reader.onerror = () => reject(new Error("Не удалось прочитать фото"));
+          reader.readAsDataURL(imageFile);
+        });
+      } catch {
+        status.textContent = "Не удалось загрузить фотографию. Попробуйте другое фото.";
+        return;
+      }
+    }
+
     const product = {
       id: editingId || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
       name: String(data.get("name")).trim(),
@@ -111,13 +138,17 @@ if (sellerForm) {
       description: String(data.get("description")).trim(),
       price: Number(data.get("price")),
       quantity: Number(data.get("quantity")),
-      image: String(data.get("image")).trim()
+      image
     };
-    const products = readProducts();
     const index = products.findIndex((item) => item.id === editingId);
     if (index >= 0) products[index] = product;
     else products.unshift(product);
-    saveProducts(products);
+    try {
+      saveProducts(products);
+    } catch {
+      status.textContent = "Не хватило места в памяти браузера. Уменьшите размер фото и попробуйте снова.";
+      return;
+    }
     status.textContent = editingId ? "Изменения сохранены." : "Товар добавлен в каталог.";
     resetForm();
     renderSellerList();

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="СантехМастер — установка сантехники, устранение засоров и ремонт отопления в Бишкеке.">
+  <title>СантехМастер — услуги сантехника</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#" aria-label="СантехМастер, главная">🔧 <span>СантехМастер</span></a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <a class="header-phone" href="tel:+79991234567">+7 (999) 123-45-67</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content reveal">
+        <span class="eyebrow">Надёжная помощь по дому</span>
+        <h1>Сантехнические работы — быстро и аккуратно</h1>
+        <p>Установка сантехники, устранение засоров и ремонт отопления. Свяжитесь с нами, чтобы обсудить задачу.</p>
+        <a class="btn" href="#contact">Вызвать мастера <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section id="services" class="section services">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Чем поможем</span>
+          <h2>Наши услуги</h2>
+          <p>Основные сантехнические работы для квартир и частных домов.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=900" alt="Сантехническое оборудование в ванной" loading="lazy">
+            <div class="service-card-content"><span class="service-number">01</span><h3>Установка сантехники</h3><p>Установка раковин, смесителей, унитазов, ванн и душевых кабин.</p></div>
+          </article>
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1621905235254-75812eb4ff30?q=80&w=900" alt="Инструменты для сантехнических работ" loading="lazy">
+            <div class="service-card-content"><span class="service-number">02</span><h3>Устранение засоров</h3><p>Прочистка труб и помощь при засорах в кухне, ванной и санузле.</p></div>
+          </article>
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1585338107529-13afc5f02586?q=80&w=900" alt="Система отопления" loading="lazy">
+            <div class="service-card-content"><span class="service-number">03</span><h3>Ремонт отопления</h3><p>Диагностика и ремонт элементов системы отопления.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="section reviews">
+      <div class="container">
+        <div class="section-heading reveal"><span class="eyebrow">Нам доверяют</span><h2>Отзывы клиентов</h2></div>
+        <div class="reviews-grid">
+          <article class="review-card reveal"><div class="stars" aria-label="5 из 5 звёзд">★★★★★</div><p>«Вызывал мастера для замены смесителя. Приехал быстро, сделал всё аккуратно. Остался доволен работой».</p><span>— Александр, Бишкек</span></article>
+          <article class="review-card reveal"><div class="stars" aria-label="5 из 5 звёзд">★★★★★</div><p>«Был засор на кухне. Мастер приехал со своим оборудованием и помог решить проблему. Спасибо!»</p><span>— Мария, Бишкек</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="container contact-layout reveal">
+        <div><span class="eyebrow">Связаться с нами</span><h2>Нужна помощь сантехника?</h2><p>Оставьте заявку — мы свяжемся с вами и уточним детали.</p><a class="contact-direct" href="tel:+79991234567">+7 (999) 123-45-67</a></div>
+        <form id="callback-form" class="callback-form">
+          <label for="name">Ваше имя</label><input type="text" id="name" name="name" placeholder="Как к вам обращаться?" autocomplete="name" required>
+          <label for="phone">Номер телефона</label><input type="tel" id="phone" name="phone" placeholder="+996 ___ ___ ___" autocomplete="tel" required>
+          <button type="submit" class="btn">Отправить заявку <span aria-hidden="true">→</span></button>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+          <small>Сейчас форма показывает подтверждение на странице. Подключение реальной отправки заявки добавим отдельно.</small>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><span>© 2026 СантехМастер</span><span>Сантехнические услуги</span></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

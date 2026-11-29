@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог сантехнических товаров СантехМастер.">
+  <title>Каталог — СантехМастер</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner">
+    <a class="logo" href="index.html">🔧 <span>СантехМастер</span></a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="index.html#services">Услуги</a><a href="catalog.html" aria-current="page">Каталог</a><a href="index.html#contact">Контакты</a>
+    </nav>
+    <a class="header-phone" href="seller.html">Комната продавца</a>
+  </div></header>
+  <main>
+    <section class="page-hero"><div class="container">
+      <span class="eyebrow">Товары для дома и ремонта</span>
+      <h1>Каталог сантехники</h1>
+      <p>Выбирайте нужные товары. Каталог автоматически обновляется, когда продавец добавляет или меняет позиции.</p>
+      <div class="page-actions"><a class="btn" href="seller.html">Открыть комнату продавца →</a><a class="btn-secondary" href="index.html">На главную</a></div>
+    </div></section>
+    <section class="section"><div class="container">
+      <div class="catalog-tools">
+        <input id="catalog-search" type="search" placeholder="Поиск товаров..." aria-label="Поиск товаров">
+        <select id="catalog-category" aria-label="Фильтр по категории"><option value="">Все категории</option></select>
+      </div>
+      <div id="product-grid" class="product-grid" aria-live="polite"></div>
+    </div></section>
+  </main>
+  <footer><div class="container footer-inner"><span>© 2026 СантехМастер</span><a href="seller.html">Комната продавца</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

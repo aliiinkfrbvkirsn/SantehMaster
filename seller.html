@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Управление товарами СантехМастер.">
+  <title>Комната продавца — СантехМастер</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner">
+    <a class="logo" href="index.html">🔧 <span>СантехМастер</span></a>
+    <nav class="main-nav" aria-label="Основная навигация"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a></nav>
+    <a class="header-phone" href="catalog.html">Посмотреть каталог</a>
+  </div></header>
+  <main>
+    <section class="page-hero"><div class="container">
+      <span class="eyebrow">Управление магазином</span>
+      <h1>Комната продавца</h1>
+      <p>Добавляйте товары, обновляйте цены и остатки. Все изменения сразу отображаются в каталоге на этом устройстве.</p>
+    </div></section>
+    <section class="section"><div class="container seller-layout">
+      <section class="seller-panel">
+        <h2>Добавить товар</h2>
+        <p>Заполните основные данные о товаре.</p>
+        <form id="seller-form" class="seller-form">
+          <label for="product-name">Название товара</label><input id="product-name" name="name" required maxlength="100" placeholder="Например, Смеситель для кухни">
+          <label for="product-category">Категория</label><input id="product-category" name="category" required maxlength="60" placeholder="Например, Смесители">
+          <label for="product-description">Описание</label><textarea id="product-description" name="description" maxlength="500" placeholder="Краткое описание товара"></textarea>
+          <label for="product-price">Цена (сом)</label><input id="product-price" name="price" type="number" min="0" step="1" required placeholder="1200">
+          <label for="product-quantity">Количество на складе</label><input id="product-quantity" name="quantity" type="number" min="0" step="1" required placeholder="10">
+          <label for="product-image">Ссылка на фото (необязательно)</label><input id="product-image" name="image" type="url" placeholder="https://...">
+          <button class="btn" type="submit">Добавить товар →</button>
+          <button class="btn-secondary" id="cancel-edit" type="button" hidden style="color:#075b68;border-color:#b8c9cc">Отменить редактирование</button>
+          <p id="seller-status" class="seller-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="seller-note">Важно: это первая демонстрационная версия. Данные хранятся в браузере этого устройства. Для настоящего магазина с отдельными аккаунтами продавцов и общей базой подключим авторизацию и облачную базу.</p>
+      </section>
+      <section class="seller-panel">
+        <h2>Мои товары</h2><p>Управляйте уже добавленными позициями.</p>
+        <div id="seller-product-list" class="seller-list"></div>
+      </section>
+    </div></section>
+  </main>
+  <footer><div class="container footer-inner"><span>© 2026 СантехМастер</span><a href="index.html">Вернуться на главную</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -57,3 +57,20 @@ footer{background:#0b2028;color:#9eb0b6;padding:22px 0;font-size:13px}.footer-in
 .seller-status{min-height:20px;font-size:13px;color:#087e5b;font-weight:700}
 @media(max-width:800px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.seller-layout{grid-template-columns:1fr}}
 @media(max-width:560px){.catalog-tools{grid-template-columns:1fr}.product-grid{grid-template-columns:1fr}.product-image,.product-image-placeholder{height:195px}.seller-panel{padding:18px}.seller-product{grid-template-columns:54px 1fr}.seller-product img,.seller-thumb-placeholder{width:54px;height:54px}.seller-product-actions{grid-column:2;justify-content:flex-start}}
+
+
+/* Главная: быстрые ссылки на разделы каталога */
+.catalog-preview{background:#eef4f4}
+.category-preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.category-preview-card{display:block;padding:25px;background:#fff;border:1px solid var(--line);border-radius:15px;text-decoration:none;transition:transform .22s,box-shadow .22s}
+.category-preview-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(18,48,58,.1)}
+.category-icon{display:grid;place-items:center;width:54px;height:54px;border-radius:13px;background:#e8f4f5;font-size:27px;margin-bottom:16px}
+.category-preview-card h3{font-size:19px;margin-bottom:5px}
+.category-preview-card p{font-size:13px;color:var(--muted);margin-bottom:17px}
+.category-preview-card>span:last-child{font-size:13px;color:var(--blue-dark);font-weight:800}
+.catalog-preview-actions{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:30px}
+.seller-entry-link{font-size:14px;font-weight:800;color:var(--blue-dark);text-decoration:none}
+.seller-entry-link:hover{text-decoration:underline}
+.upload-help{font-size:12px;color:var(--muted);margin-top:-5px}
+.seller-form input[type="file"]{padding:10px;background:#f8fbfb}
+@media(max-width:700px){.category-preview-grid{grid-template-columns:1fr}.catalog-preview-actions{flex-direction:column;gap:15px}}
